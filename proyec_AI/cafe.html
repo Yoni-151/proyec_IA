@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cafetería Aromas - Menú Interactivo y Pagos</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fef7e8;
+            color: #3e2a1f;
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos generales */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header con logo dinámico */
+        .header {
+            background: #4a2c1a;
+            color: #fff4e6;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: #f0c9a0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #4a2c1a;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff4e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #f7c873;
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eedbcb;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 32px;
+            text-align: center;
+            color: #5a3a26;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d9a066;
+            margin: 12px auto 0;
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #ede0d3;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #d9a066;
+            color: white;
+        }
+
+        /* Menú interactivo y catálogo */
+        .menu-grid, .catalog-grid, .combos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 26px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            cursor: pointer;
+            border: 1px solid #f3e5d8;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 180px;
+            background: #f2e2d2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-img i {
+            font-size: 3rem;
+            color: #7c5a3c;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #6f4e34;
+            margin: 8px 0;
+        }
+
+        .price {
+            font-weight: 800;
+            color: #b45f2b;
+            font-size: 1.2rem;
+        }
+
+        .add-btn {
+            background: #d9a066;
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #b87a45;
+        }
+
+        /* Especiales del día */
+        .specials-box {
+            background: #fffaef;
+            border-left: 8px solid #d9a066;
+            padding: 24px;
+            border-radius: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: space-around;
+        }
+
+        .special-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* Pago */
+        .payment-section {
+            background: #fff7ef;
+            border-radius: 40px;
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eedbcb;
+            padding: 10px 0;
+        }
+
+        .total-row {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .discount-badge {
+            background: #27ae60;
+            color: white;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .card-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .card-form input, .card-form select {
+            padding: 14px;
+            border-radius: 60px;
+            border: 1px solid #e2cfbc;
+            font-family: 'Poppins', sans-serif;
+            background: white;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .pay-btn, .clear-cart-btn {
+            background: #4a2c1a;
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .clear-cart-btn {
+            background: #a55d35;
+        }
+        .pay-btn:hover {
+            background: #2e1c10;
+        }
+        .clear-cart-btn:hover {
+            background: #7a4428;
+        }
+
+        /* Reseñas */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 36px;
+            padding: 24px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border: 1px solid #f0dfcf;
+        }
+
+        .review-stars {
+            color: #f5b342;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin: 12px 0;
+        }
+
+        .review-author {
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* Footer con horario y ubicación */
+        footer {
+            background: #3a2618;
+            color: #e9cfb5;
+            padding: 32px 20px;
+            font-size: 0.9rem;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .footer-info h4 {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 800px) {
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .card-form {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Modal de ticket */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            background: #d9a066;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-flex">
+        <div class="logo-area">
+            <div class="logo-img" id="dynamicLogoIcon">
+                <i class="fas fa-mug-hot"></i>
+            </div>
+            <div class="logo-text">
+                <h1 id="cafeNombre">Café Aromas</h1>
+                <p id="cafeSlogan">Sabores que inspiran</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#especiales">Especiales</a></li>
+                <li><a href="#combos">Combos</a></li>
+                <li><a href="#pagos">Pagos</a></li>
+                <li><a href="#reseñas">Opiniones</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">☕ Nuestro Menú Interactivo</h2>
+            <div class="filters" id="menuFilters">
+                <button class="filter-btn active" data-cat="all">Todos</button>
+                <button class="filter-btn" data-cat="coffee">Cafés</button>
+                <button class="filter-btn" data-cat="tea">Tés</button>
+            </div>
+            <div class="menu-grid" id="menuContainer"></div>
+        </div>
+    </section>
+
+    <section id="catalogo">
+        <div class="container">
+            <h2 class="section-title">📖 Catálogo de Productos</h2>
+            <div class="catalog-grid" id="catalogContainer"></div>
+        </div>
+    </section>
+
+    <section id="especiales">
+        <div class="container">
+            <h2 class="section-title">✨ Especiales del Día</h2>
+            <div class="specials-box" id="especialesContainer"></div>
+        </div>
+    </section>
+
+    <section id="combos">
+        <div class="container">
+            <h2 class="section-title">🎁 Combos Exclusivos</h2>
+            <div class="combos-grid" id="combosContainer"></div>
+        </div>
+    </section>
+
+    <section id="pagos">
+        <div class="container">
+            <h2 class="section-title">💳 Área de Pago</h2>
+            <div class="payment-section">
+                <div class="cart-summary">
+                    <h3>🛒 Tu Pedido</h3>
+                    <div id="cartItemsList"></div>
+                    <div class="total-row">
+                        <span>Subtotal: </span><span id="cartSubtotal">0.00</span> $
+                    </div>
+                    <div id="discountInfo" style="font-size:0.9rem; margin-top:6px;"></div>
+                    <div class="total-row">
+                        <strong>Total a pagar: </strong><strong id="cartTotal">0.00</strong> $
+                    </div>
+                    <button id="clearCartBtn" class="clear-cart-btn">🗑️ Vaciar carrito</button>
+                </div>
+
+                <h3><i class="fas fa-credit-card"></i> Método de pago</h3>
+                <div style="margin: 15px 0; display: flex; gap: 20px; flex-wrap: wrap;">
+                    <label><input type="radio" name="paymentMethod" value="card" checked> 💳 Tarjeta</label>
+                    <label><input type="radio" name="paymentMethod" value="transfer"> 🏦 Transferencia bancaria</label>
+                    <label><input type="radio" name="paymentMethod" value="cash"> 💵 Efectivo local</label>
+                </div>
+
+                <div id="cardFields">
+                    <div class="card-form">
+                        <input type="text" id="cardName" placeholder="Nombre en la tarjeta" autocomplete="off">
+                        <input type="text" id="cardNumber" placeholder="Número de tarjeta (16 dígitos)" maxlength="19">
+                        <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                        <input type="text" id="cardCvv" placeholder="CVV" maxlength="4">
+                    </div>
+                </div>
+                <button class="pay-btn" id="processPaymentBtn"><i class="fas fa-lock"></i> Realizar pago</button>
+                <div id="paymentMessage" style="margin-top: 16px; font-weight: 500; text-align:center;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reseñas">
+        <div class="container">
+            <h2 class="section-title">🌟 Lo que dicen nuestros clientes</h2>
+            <div class="reviews-grid" id="reviewsContainer"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <h4>📍 Dirección</h4>
+            <p id="storeAddress">Calle Falsa 123, Ciudad</p>
+        </div>
+        <div class="footer-info">
+            <h4>🕒 Horario</h4>
+            <p id="storeHours">Lun-Vie: 8am - 8pm | Sáb: 9am - 6pm</p>
+        </div>
+        <div class="footer-info">
+            <h4>📞 Contacto</h4>
+            <p id="storePhone">+123 456 7890</p>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:20px;">© 2025 Cafetería Aromas - Hecho con pasión por el buen café.</p>
+</footer>
+
+<!-- Modal Ticket -->
+<div id="ticketModal" class="modal">
+    <div class="modal-content">
+        <h3>🧾 Ticket de compra</h3>
+        <div id="ticketContent"></div>
+        <button class="close-modal" onclick="closeModal()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    // ================= CONFIGURACIÓN DE PERSONALIZACIÓN FÁCIL =================
+    // Cambia aquí el logo, nombre, slogan, horario, dirección, teléfono
+    const CONFIG = {
+        logoHtml: '<i class="fas fa-mug-hot"></i>',   // Puedes poner '<img src="tu-logo.png">'
+        cafeName: "Café Aromas",
+        cafeSlogan: "Sabores que inspiran",
+        address: "Av. Principal 456, Centro",
+        hours: "Lun-Vie: 7am - 9pm | Dom: 8am - 2pm",
+        phone: "+52 55 1234 5678"
+    };
+
+    // PRODUCTOS (con categoría e imagen - usa imágenes placeholder o URLs reales)
+    const productos = [
+        { id: 1, name: "Espresso Italiano", desc: "Intenso y aromático.", price: 3.50, category: "menu", type: "coffee", img: "https://picsum.photos/id/225/300/200", icon: "fas fa-mug-hot" },
+        { id: 2, name: "Latte Vainilla", desc: "Suave con toque de vainilla.", price: 4.80, category: "menu", type: "coffee", img: "https://picsum.photos/id/159/300/200" },
+        { id: 3, name: "Capuccino Clásico", desc: "Espuma cremosa y canela.", price: 4.50, category: "menu", type: "coffee", img: "https://picsum.photos/id/204/300/200" },
+        { id: 4, name: "Té Chai Latte", desc: "Especias y leche vaporizada.", price: 4.30, category: "catalog", type: "tea", img: "https://picsum.photos/id/132/300/200" },
+        { id: 5, name: "Pastel de Zanahoria", desc: "Con glaseado de queso.", price: 4.90, category: "catalog", type: "food", img: "https://picsum.photos/id/106/300/200" },
+        { id: 6, name: "Sandwich Mediterráneo", desc: "Pan artesano, vegetales y hummus.", price: 7.20, category: "catalog", type: "food", img: "https://picsum.photos/id/177/300/200" },
+        { id: 7, name: "Mocha Chocolate", desc: "Café con chocolate y crema.", price: 5.20, category: "menu", type: "coffee", img: "https://picsum.photos/id/227/300/200" }
+    ];
+
+    const especialesDia = [
+        { name: "🌟 Café Bombón", desc: "Leche condensada + espresso", price: 3.90, img: "https://picsum.photos/id/121/300/200" },
+        { name: "🔥 Brownie con Helado", desc: "Brownie de chocolate y helado", price: 5.50, img: "https://picsum.photos/id/108/300/200" },
+        { name: "🍵 Matcha Latte Premium", desc: "Té matcha orgánico", price: 5.20, img: "https://picsum.photos/id/127/300/200" }
+    ];
+
+    const combos = [
+        { id: 101, name: "Combo BreakFast", items: "Café Americano + Sandwich + Jugo", price: 9.90, img: "https://picsum.photos/id/431/300/200" },
+        { id: 102, name: "Combo Dulce Tentación", items: "Latte + Pastel + Galleta", price: 8.50, img: "https://picsum.photos/id/106/300/200" },
+        { id: 103, name: "Combo Café Lovers", items: "2 Espressos + 2 medialunas", price: 11.90, img: "https://picsum.photos/id/225/300/200" }
+    ];
+
+    const reseñasReales = [
+        { author: "Mariana López", rating: 5, text: "El mejor café especial de la ciudad. El ambiente es increíble.", date: "Hace 3 días" },
+        { author: "Carlos Méndez", rating: 4, text: "Excelente promoción del 50%. Volveré sin duda.", date: "Hace 1 semana" },
+        { author: "Laura Gutiérrez", rating: 5, text: "Los combos son muy completos y el pastel delicioso.", date: "Hace 5 días" },
+        { author: "Andrés Ramírez", rating: 4.5, text: "Menú interactivo fácil de usar. Recomiendo el Mocha.", date: "Ayer" }
+    ];
+
+    // ================= LÓGICA DE CARRITO CON LOCALSTORAGE =================
+    let cart = [];
+
+    function saveCart() { localStorage.setItem("cafeCart", JSON.stringify(cart)); }
+    function loadCart() { const saved = localStorage.getItem("cafeCart"); if(saved) cart = JSON.parse(saved); updateCartUI(); }
+
+    function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) existing.quantity++;
+        else cart.push({ ...product, quantity: 1 });
+        saveCart();
+        updateCartUI();
+    }
+
+    function removeFromCart(id) {
+        const index = cart.findIndex(item => item.id === id);
+        if (index !== -1) {
+            if (cart[index].quantity > 1) cart[index].quantity--;
+            else cart.splice(index,1);
+            saveCart();
+            updateCartUI();
+        }
+    }
+
+    function clearCart() { cart = []; saveCart(); updateCartUI(); }
+
+    function updateCartUI() {
+        const cartContainer = document.getElementById("cartItemsList");
+        if (!cartContainer) return;
+        if (cart.length === 0) cartContainer.innerHTML = "<p>🛍️ El carrito está vacío.</p>";
+        else {
+            let html = "";
+            cart.forEach(item => {
+                html += `<div class="cart-item">
+                            <span><strong>${item.name}</strong> x${item.quantity}</span>
+                            <span>${(item.price * item.quantity).toFixed(2)} $ 
+                            <button style="background:#e0b184; border:none; border-radius:30px; margin-left:8px; padding:2px 10px; cursor:pointer;" onclick="removeFromCart(${item.id})">-</button>
+                            </span>
+                         </div>`;
+            });
+            cartContainer.innerHTML = html;
+        }
+        let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+        let discount = 0, finalTotal = subtotal, discountMsg = "";
+        if (subtotal > 100) { discount = subtotal * 0.5; finalTotal = subtotal - discount; discountMsg = `🎉 Descuento 50% aplicado: -${discount.toFixed(2)} $`; }
+        else discountMsg = `💡 Si tu subtotal supera los 100$ obtendrás 50% OFF.`;
+        document.getElementById("cartSubtotal").innerText = subtotal.toFixed(2);
+        document.getElementById("cartTotal").innerText = finalTotal.toFixed(2);
+        document.getElementById("discountInfo").innerHTML = discount > 0 ? `<span class="discount-badge">${discountMsg}</span>` : discountMsg;
+    }
+
+    // Renderizado
+    function renderMenu(filterType = "all") {
+        let items = productos.filter(p => p.category === "menu");
+        if (filterType !== "all") items = items.filter(p => p.type === filterType);
+        document.getElementById("menuContainer").innerHTML = items.map(item => `
+            <div class="product-card">
+                <div class="card-img"><img src="${item.img}" alt="${item.name}"></div>
+                <div class="card-info">
+                    <div class="product-title">${item.name}</div>
+                    <div class="product-desc">${item.desc}</div>
+                    <div class="price">${item.price.toFixed(2)} $</div>
+                    <button class="add-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-img="${item.img}">Agregar</button>
+                </div>
+            </div>
+        `).join('');
+        attachAddEventsMenu();
+    }
+
+    function renderCatalog() {
+        const catalogItems = productos.filter(p => p.category === "catalog");
+        document.getElementById("catalogContainer").innerHTML = catalogItems.map(item => `
+            <div class="product-card">
+                <div class="card-img"><img src="${item.img}" alt="${item.name}"></div>
+                <div class="card-info">
+                    <div class="product-title">${item.name}</div>
+                    <div class="product-desc">${item.desc}</div>
+                    <div class="price">${item.price.toFixed(2)} $</div>
+                    <button class="add-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">Agregar</button>
+                </div>
+            </div>
+        `).join('');
+        attachAddEventsCatalog();
+    }
+
+    function renderEspeciales() {
+        const espContainer = document.getElementById("especialesContainer");
+        espContainer.innerHTML = especialesDia.map(esp => `
+            <div class="special-item">
+                <img src="${esp.img}" style="width:100px; height:100px; border-radius:50%; object-fit:cover;">
+                <h3>${esp.name}</h3>
+                <p>${esp.desc}</p>
+                <span class="price">${esp.price.toFixed(2)} $</span>
+                <button class="add-btn" data-special='${JSON.stringify(esp)}'>Añadir especial</button>
+            </div>
+        `).join('');
+        document.querySelectorAll("#especialesContainer .add-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const specialData = JSON.parse(btn.getAttribute("data-special"));
+                addToCart({ id: Date.now() + Math.random(), name: specialData.name, price: specialData.price, img: specialData.img });
+            });
+        });
+    }
+
+    function renderCombos() {
+        const combosContainer = document.getElementById("combosContainer");
+        combosContainer.innerHTML = combos.map(combo => `
+            <div class="product-card">
+                <div class="card-img"><img src="${combo.img}" alt="${combo.name}"></div>
+                <div class="card-info">
+                    <div class="product-title">${combo.name}</div>
+                    <div class="product-desc">${combo.items}</div>
+                    <div class="price">${combo.price.toFixed(2)} $</div>
+                    <button class="add-btn" data-combo='${JSON.stringify(combo)}'>Agregar Combo</button>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll("#combosContainer .add-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const comboObj = JSON.parse(btn.getAttribute("data-combo"));
+                addToCart({ id: comboObj.id, name: comboObj.name, price: comboObj.price });
+            });
+        });
+    }
+
+    function renderReviews() {
+        document.getElementById("reviewsContainer").innerHTML = reseñasReales.map(r => `
+            <div class="review-card">
+                <div class="review-stars">${'★'.repeat(Math.floor(r.rating))}${r.rating % 1 !==0 ? '½' : ''}</div>
+                <p class="review-text">"${r.text}"</p>
+                <div class="review-author">— ${r.author}</div>
+                <small>${r.date}</small>
+            </div>
+        `).join('');
+    }
+
+    function attachAddEventsMenu() { attachEvents(".menu-grid .add-btn"); }
+    function attachAddEventsCatalog() { attachEvents(".catalog-grid .add-btn"); }
+    function attachEvents(selector) {
+        document.querySelectorAll(selector).forEach(btn => {
+            btn.removeEventListener('click', window.handler);
+            const handler = () => {
+                const id = parseInt(btn.dataset.id);
+                const name = btn.dataset.name;
+                const price = parseFloat(btn.dataset.price);
+                const product = productos.find(p => p.id === id);
+                if (product) addToCart(product);
+                else addToCart({ id, name, price });
+            };
+            btn.addEventListener('click', handler);
+            window.handler = handler;
+        });
+    }
+
+    // Modal ticket
+    function showTicket(orderId, finalTotal, discountApplied, method) {
+        const itemsList = cart.map(i => `${i.name} x${i.quantity} = ${(i.price*i.quantity).toFixed(2)}$`).join('\n');
+        document.getElementById("ticketContent").innerHTML = `
+            <p><strong>Pedido #${orderId}</strong></p>
+            <p>Fecha: ${new Date().toLocaleString()}</p>
+            <hr>
+            <pre style="font-family:monospace">${itemsList}</pre>
+            <hr>
+            <p>Subtotal: ${document.getElementById("cartSubtotal").innerText}$</p>
+            ${discountApplied ? `<p>Descuento 50%: -${(parseFloat(document.getElementById("cartSubtotal").innerText)*0.5).toFixed(2)}$</p>` : ''}
+            <p><strong>Total pagado: ${finalTotal.toFixed(2)}$</strong></p>
+            <p>Método: ${method}</p>
+            <p>¡Gracias por tu compra!</p>
+        `;
+        document.getElementById("ticketModal").style.display = "flex";
+    }
+    window.closeModal = () => document.getElementById("ticketModal").style.display = "none";
+
+    // PAGO
+    document.getElementById("processPaymentBtn").addEventListener("click", () => {
+        const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+        const cardName = document.getElementById("cardName")?.value.trim() || "";
+        let cardNumber = document.getElementById("cardNumber")?.value.trim().replace(/\s/g, '') || "";
+        const cardExpiry = document.getElementById("cardExpiry")?.value.trim() || "";
+        const cardCvv = document.getElementById("cardCvv")?.value.trim() || "";
+
+        if (cart.length === 0) { document.getElementById("paymentMessage").innerHTML = "<span style='color:#c0392b'>❌ Carrito vacío.</span>"; return; }
+        if (method === "card") {
+            if (!cardName || !cardNumber || !cardExpiry || !cardCvv) { document.getElementById("paymentMessage").innerHTML = "<span style='color:#c0392b'>⚠️ Completa todos los datos de la tarjeta.</span>"; return; }
+            if (!/^\d{13,16}$/.test(cardNumber)) { document.getElementById("paymentMessage").innerHTML = "<span style='color:#c0392b'>⚠️ Número inválido.</span>"; return; }
+            if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) { document.getElementById("paymentMessage").innerHTML = "<span style='color:#c0392b'>⚠️ Fecha inválida (MM/AA).</span>"; return; }
+            if (!/^\d{3,4}$/.test(cardCvv)) { document.getElementById("paymentMessage").innerHTML = "<span style='color:#c0392b'>⚠️ CVV inválido.</span>"; return; }
+        }
+        const subtotal = parseFloat(document.getElementById("cartSubtotal").innerText);
+        const finalTotal = parseFloat(document.getElementById("cartTotal").innerText);
+        const discountApplied = subtotal > 100;
+        const orderId = "#" + Math.floor(Math.random() * 1000000);
+        showTicket(orderId, finalTotal, discountApplied, method === "card" ? "Tarjeta" : (method === "transfer" ? "Transferencia" : "Efectivo"));
+        document.getElementById("paymentMessage").innerHTML = `<span style='color:#2e7d32; background:#e8f5e9; padding:12px; border-radius:60px;'>✅ Pago exitoso de ${finalTotal.toFixed(2)}$ (Pedido ${orderId})</span>`;
+        cart = []; saveCart(); updateCartUI();
+        if(method==="card"){ document.getElementById("cardName").value = ""; document.getElementById("cardNumber").value = ""; document.getElementById("cardExpiry").value = ""; document.getElementById("cardCvv").value = ""; }
+        setTimeout(() => document.getElementById("paymentMessage").innerHTML = "", 4000);
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", clearCart);
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+            document.getElementById("cardFields").style.display = e.target.value === "card" ? "block" : "none";
+        });
+    });
+    document.getElementById("cardFields").style.display = "block";
+
+    // Aplicar configuración de branding y datos
+    function applyBranding() {
+        document.getElementById("dynamicLogoIcon").innerHTML = CONFIG.logoHtml;
+        document.getElementById("cafeNombre").innerText = CONFIG.cafeName;
+        document.getElementById("cafeSlogan").innerText = CONFIG.cafeSlogan;
+        document.getElementById("storeAddress").innerText = CONFIG.address;
+        document.getElementById("storeHours").innerText = CONFIG.hours;
+        document.getElementById("storePhone").innerText = CONFIG.phone;
+    }
+
+    // Filtros del menú
+    let currentFilter = "all";
+    document.querySelectorAll("#menuFilters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#menuFilters .filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.dataset.cat;
+            renderMenu(currentFilter);
+        });
+    });
+
+    function init() {
+        applyBranding();
+        renderMenu("all");
+        renderCatalog();
+        renderEspeciales();
+        renderCombos();
+        renderReviews();
+        loadCart();
+    }
+    init();
+    window.removeFromCart = removeFromCart;
+</script>
+</body>
+</html>
